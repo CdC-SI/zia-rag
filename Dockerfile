@@ -1,4 +1,4 @@
-FROM docker-commons.zas.admin.ch/zas/imagebase/application/java:25-openjdk-headless-ubi-2.9.1
+FROM docker-commons.zas.admin.ch/zas/imagebase/application/java:25-openjdk-headless-ubi-2.10.2
 COPY target/zia-rag.jar /app/
 CMD java \
     -XX:+UseG1GC \
