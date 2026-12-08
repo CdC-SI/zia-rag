@@ -1,6 +1,7 @@
 @Library('phenix-pipeline-library') _
 
 mavenDockerBuild{
+    agent='Docker'
     displayParameters=true
     jdk='jdk25(x64)'
     mvnArgs='-B clean verify -Pinternal'
