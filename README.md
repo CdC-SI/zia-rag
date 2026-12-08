@@ -108,8 +108,9 @@ Variables d'environnement principales (voir `application.yml`) :
 |----------|-------------|
 | `DS_URL`, `DS_USERNAME`, `DS_PASSWORD` | Datasource PostgreSQL (pgvector + `pg_textsearch`). |
 | `PGVECTOR_SCHEMA_NAME`, `PGVECTOR_TABLE_NAME` | Schéma / table du vector store. |
-| `ZIA_EMBEDDING_*` | Modèle d'embedding (base-url, api-key, model, dimensions). |
-| `ZIA_RERANK_BASE_URL`, `ZIA_RERANK_API_KEY`, `ZIA_RERANK_MODEL` | Service de reranking distant. |
+| `ZIA_INTERNAL_API_KEY` | Clé du model-serving interne, partagée avec le backend et zia-translation ; utilisée par l'embedding et le reranking sauf surcharge. |
+| `ZIA_EMBEDDING_*` | Modèle d'embedding (base-url racine, `/v1` ajouté si absent ; api-key, model, dimensions). |
+| `ZIA_RERANK_BASE_URL`, `ZIA_RERANK_API_KEY`, `ZIA_RERANK_MODEL` | Service de reranking distant (base-url racine, appel de `/score`). |
 | `ZIA_RERANK_CONNECT_TIMEOUT`, `ZIA_RERANK_READ_TIMEOUT` | Timeouts du reranker (défaut : `2s`, `10s`) ; au-delà, repli sur l'ordre initial. |
 | `ZIA_RAG_MIN_RERANK_SCORE`, `ZIA_RAG_MIN_BM25_SCORE` | Seuils par défaut (vide = aucun), surchargeables par requête. |
 | `ZIA_RAG_DEFAULT_TOP_K`, `ZIA_RAG_DEFAULT_SEARCH_MODE`, `ZIA_RAG_DEFAULT_USE_RERANKER` | Valeurs de `topK`, `searchMode` (`VECTOR`, `BM25` ou `HYBRID`) et `useReranker` quand la requête ne les précise pas (défaut : `10`, `VECTOR`, `false`). Le backend ZIA n'envoie que la question, le filtre de sources et `userId` : ces variables portent son profil de recherche (actuellement `5`, `VECTOR`, `true`, avec `ZIA_RAG_MIN_RERANK_SCORE=0.5`). |

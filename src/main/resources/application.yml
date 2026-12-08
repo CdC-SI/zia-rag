@@ -23,14 +23,15 @@ spring:
     name: zia-rag
 zia:
   rag:
+    # Model-serving interne : clé partagée ZIA_INTERNAL_API_KEY, URLs racine sans /v1 (C4).
     embedding:
-      api-key: ${ZIA_EMBEDDING_API_KEY:}
+      api-key: ${ZIA_EMBEDDING_API_KEY:${ZIA_INTERNAL_API_KEY:}}
       model: ${ZIA_EMBEDDING_MODEL:}
       base-url: ${ZIA_EMBEDDING_BASE_URL:}
       dimensions: ${ZIA_EMBEDDING_DIMENSIONS:1024}
     rerank:
       base-url: ${ZIA_RERANK_BASE_URL:}
-      api-key: ${ZIA_RERANK_API_KEY:}
+      api-key: ${ZIA_RERANK_API_KEY:${ZIA_INTERNAL_API_KEY:}}
       model: ${ZIA_RERANK_MODEL:}
       truncate-prompt-tokens: ${ZIA_RERANK_TRUNCATE_PROMPT_TOKENS:16384}
       connect-timeout: ${ZIA_RERANK_CONNECT_TIMEOUT:2s}
