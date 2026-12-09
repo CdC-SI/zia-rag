@@ -25,6 +25,21 @@ API REST sous `/zia-rag/api/v1/retrieval` : voir `README.md` (endpoints, modes `
 - Requêtes HTTP de test : `src/main/resources/retrieve.http` ; l'environnement privé
   `http-client.private.env.json` n'est **jamais** committé.
 
+## Principes d'ingénierie (sobriété)
+
+Les agents de code produisent souvent bien plus de code que nécessaire, sans gain de réussite
+(« Don't Over-Engineer It », arXiv:2612.04613). Pour toute tâche :
+
+- Faire le plus petit changement qui satisfait entièrement le besoin.
+- Réutiliser les abstractions et les patterns d'architecture existants.
+- Pas de fonctionnalité spéculative ni de dépendance inutile.
+- Pas de refactoring ni de reformatage sans lien avec la demande.
+- Ajouter ou mettre à jour les tests nécessaires pour vérifier le comportement demandé (seuils de couverture compris).
+- Préserver les garanties existantes de sécurité et de gestion des erreurs.
+- Demander l'accord avant d'élargir le périmètre d'une tâche.
+- Justifier chaque fichier modifié (corps de PR).
+- Préférer la simplicité à l'extensibilité prématurée.
+
 ## Conventions de code
 
 - **Pas de Lombok.** Records pour les DTOs ; injection par constructeur.
